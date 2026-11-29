@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-25T23:42:00+05:30",
+  "updated": "2026-11-29T18:56:00+05:30",
   "weekly": {
     "week_start": "2026-11-23",
     "data_status": "partial",
@@ -75,14 +75,24 @@
     },
     "cheat_score": {
       "status": "ok",
-      "points": 18,
-      "pct": 85.7,
-      "known_deductions": 3,
+      "points": 14,
+      "pct": 66.7,
+      "known_deductions": 7,
       "penalties": [
         {
           "date": "2026-11-24",
           "level": 3,
           "deduction": 3
+        },
+        {
+          "date": "2026-11-28",
+          "level": 2,
+          "deduction": 2
+        },
+        {
+          "date": "2026-11-29",
+          "level": 2,
+          "deduction": 2
         }
       ],
       "previous_weeks": [
