@@ -1376,5 +1376,16 @@
     "distance": 3.44,
     "incline": null,
     "notes": "Garmin activity duration 30 min"
+  },
+  {
+    "date": "2026-11-30",
+    "type": "morning",
+    "sleep": 9,
+    "energy": 9,
+    "soreness": null,
+    "workout": null,
+    "minutes": null,
+    "distance": null,
+    "incline": null
   }
 ]
