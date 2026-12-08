@@ -1469,5 +1469,109 @@
     "level": null,
     "day_level": 3,
     "notes": "User reported Level 3 food day (eating outside, since Dec 2); Dec 5 partial day so far"
+  },
+  {
+    "date": "2026-11-30",
+    "type": "workout",
+    "sleep": null,
+    "energy": null,
+    "soreness": null,
+    "workout": "Gurgaon Running",
+    "minutes": null,
+    "distance": 4.13,
+    "incline": null
+  },
+  {
+    "date": "2026-12-02",
+    "type": "workout",
+    "sleep": null,
+    "energy": null,
+    "soreness": null,
+    "workout": "Gurgaon Running (PR)",
+    "minutes": null,
+    "distance": 4.91,
+    "incline": null,
+    "notes": "Garmin activity with PR medal shown"
+  },
+  {
+    "date": "2026-12-02",
+    "type": "workout",
+    "sleep": null,
+    "energy": null,
+    "soreness": null,
+    "workout": "Treadmill Running",
+    "minutes": null,
+    "distance": 0.4,
+    "incline": null
+  },
+  {
+    "date": "2026-12-02",
+    "type": "workout",
+    "sleep": null,
+    "energy": null,
+    "soreness": null,
+    "workout": "Strength",
+    "minutes": 11.6,
+    "distance": null,
+    "incline": null,
+    "notes": "Garmin activity duration 11:36"
+  },
+  {
+    "date": "2026-12-07",
+    "type": "workout",
+    "sleep": null,
+    "energy": null,
+    "soreness": null,
+    "workout": "Gurgaon Running (PR)",
+    "minutes": null,
+    "distance": 5.02,
+    "incline": null,
+    "notes": "Garmin activity with PR medal shown"
+  },
+  {
+    "date": "2026-12-07",
+    "type": "workout",
+    "sleep": null,
+    "energy": null,
+    "soreness": null,
+    "workout": "Strength",
+    "minutes": 24.08,
+    "distance": null,
+    "incline": null,
+    "notes": "Garmin activity duration 24:05"
+  },
+  {
+    "date": "2026-12-08",
+    "type": "workout",
+    "sleep": null,
+    "energy": null,
+    "soreness": null,
+    "workout": "Recovery run",
+    "minutes": null,
+    "distance": 4.09,
+    "incline": null
+  },
+  {
+    "date": "2026-12-08",
+    "type": "workout",
+    "sleep": null,
+    "energy": null,
+    "soreness": null,
+    "workout": "Strength",
+    "minutes": 13.03,
+    "distance": null,
+    "incline": null,
+    "notes": "Garmin activity duration 13:02"
+  },
+  {
+    "date": "2026-12-08",
+    "type": "morning",
+    "sleep": 8,
+    "energy": 9,
+    "soreness": null,
+    "workout": null,
+    "minutes": null,
+    "distance": null,
+    "incline": null
   }
 ]
