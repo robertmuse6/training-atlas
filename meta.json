@@ -1,7 +1,7 @@
 {
   "goal": {
-    "weight_start_kg": null,
-    "weight_goal_kg": null,
+    "weight_start_kg": 94,
+    "weight_goal_kg": 88,
     "deadline": "2027-01-15",
     "days_left": 36,
     "workout_targets": {

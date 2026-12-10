@@ -45,15 +45,15 @@ function App(){
   const audit=m.readiness_audit;
   return<div className="shell">
     <div className="topline">
-      <div className="brand"><span className="brandmark"><Footprints size={16}/></span>TRAINING ATLAS<span className="separator">·</span>RUNNING</div>
-      <div className="private-pill">PUBLIC PAGE · DAILY ATLAS + RUNNING</div>
+      <div className="brand"><span className="brandmark"><Footprints size={16}/></span>HABIT RABBIT<span className="separator">·</span>RUNNING</div>
+      <div className="private-pill">PUBLIC PAGE · HABIT RABBIT</div>
     </div>
     <header>
       <div>
         <div className="kicker">GARMIN FORERUNNER 265 · BASELINE PHASE</div>
         <h1>Running <em>dashboard</em></h1>
       </div>
-      <div className="header-tools"><a className="import" href="./index.html">Page 1: daily atlas</a></div>
+      <div className="header-tools"><a className="import" href="./index.html">Page 1: daily dashboard</a></div>
     </header>
     {!synced&&<div className="insight" style={{marginBottom:18}}><div className="insight-icon"><Activity size={18}/></div><p>Waiting for the first Garmin sync. Pair the Forerunner 265 in the Garmin Connect app and sync once. Metrics appear as the watch collects enough eligible data, and availability varies by metric. Everything below fills in from real data as it arrives.</p></div>}
 
@@ -137,7 +137,7 @@ function App(){
     </div>
 
     <footer>
-      <ClipboardCheck size={12}/> Data: nightly pull from Garmin Connect into the private ledger; only these computed metrics are public. Watch: Forerunner 265. Updated {data.updated.slice(0,10)}. <a href="./index.html">Page 1: daily atlas</a> holds the daily habit widgets.
+      <ClipboardCheck size={12}/> Data: nightly pull from Garmin Connect into the private ledger; only these computed metrics are public. Watch: Forerunner 265. Updated {data.updated.slice(0,10)}. <a href="./index.html">Page 1: daily dashboard</a> holds the daily habit widgets.
     </footer>
   </div>;
 }

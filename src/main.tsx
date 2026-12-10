@@ -1,17 +1,16 @@
 import React,{useEffect,useMemo,useState}from'react';
 import{createRoot}from'react-dom/client';
-import{BarChart,Bar,LineChart,Line,XAxis,YAxis,CartesianGrid,Tooltip,ResponsiveContainer,Cell}from'recharts';
-import{Moon,UtensilsCrossed,Activity,Target,Upload,Info,ChevronRight}from'lucide-react';
+import{BarChart,Bar,LineChart,Line,ComposedChart,XAxis,YAxis,CartesianGrid,Tooltip,ResponsiveContainer,Cell,ReferenceLine}from'recharts';
+import{Upload,Info,ChevronRight}from'lucide-react';
 import './style.css';
 
 type Entry={date:string;type:string;sleep:number|null;energy:number|null;soreness:number|null;workout:string;minutes:number|null;distance:number|null;incline:number|null;item?:string;level?:number|null;day_level?:number|null;notes?:string;protein_hit?:number|null;fruits_count?:number|null;greens_breakfast?:number|null;greens_lunch?:number|null;greens_dinner?:number|null;rice_lunch_g?:number|null;rice_dinner_g?:number|null;weight_kg?:number|null;green_day?:boolean|null;workout_type?:string|null;workout_type_normalized?:string|null};
 type Goal={weight_start_kg?:number|null;weight_goal_kg?:number|null;deadline?:string|null;days_left?:number|null;workout_targets?:Record<string,number>|null};
 type Tone='green'|'orange'|'red'|'none';
+type Nut={protein:number|null;fruits:number|null;gb:number|null;gl:number|null;gd:number|null;rl:number|null;rd:number|null;greenDay:boolean|null};
 
 const TONE_COLOR:{[k in Tone]:string}={green:'#4f9e78',orange:'#e39a3c',red:'#d4564c',none:'#dde5de'};
-// Body weight is not public: the goal widget stays in its "set starting weight" state
-// until the parent supplies the value and turns this on.
-const SHOW_WEIGHT=false;
+const TREND='#a7c2b1';
 
 const byDate=(a:string,b:string)=>a.localeCompare(b);
 const fmtDate=(s:string)=>new Date(s+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'});
@@ -20,6 +19,16 @@ const windowDates=(end:string,n:number)=>Array.from({length:n},(_,i)=>addDays(en
 const diffDays=(a:string,b:string)=>Math.round((new Date(b+'T12:00:00').getTime()-new Date(a+'T12:00:00').getTime())/86400000);
 const kg=(v:number)=>String(Math.round(v*10)/10);
 const istToday=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+
+// Least-squares fit over reported points only; null everywhere when fewer than two points exist.
+function linFit(vals:(number|null)[]):(number|null)[]{
+  const pts=vals.map((v,i)=>v==null?null:{x:i,y:v}).filter((p):p is {x:number;y:number}=>p!==null);
+  if(pts.length<2)return vals.map(()=>null);
+  const n=pts.length,sx=pts.reduce((a,p)=>a+p.x,0),sy=pts.reduce((a,p)=>a+p.y,0),sxx=pts.reduce((a,p)=>a+p.x*p.x,0),sxy=pts.reduce((a,p)=>a+p.x*p.y,0);
+  const dn=n*sxx-sx*sx;if(dn===0)return vals.map(()=>null);
+  const b=(n*sxy-sx*sy)/dn,a=(sy-b*sx)/n;
+  return vals.map((_,i)=>Math.round((a+b*i)*1000)/1000);
+}
 
 function readPayload(j:any):{rows:Entry[];goal:Goal|null}{
   if(Array.isArray(j))return{rows:j as Entry[],goal:null};
@@ -56,11 +65,11 @@ function dayLevelOf(fs:Entry[]|undefined):number|null{
 const levelLabel=(l:number|null)=>l===3?'multiple':l===2?'meal':l===1?'snack':'';
 
 const WORKOUT_ROWS=[
-  {key:'recovery',label:'Recovery run',effort:'level 1 effort',targetKey:'recovery_run'},
-  {key:'speed',label:'Tempo or speed run',effort:'level 3 effort · one slot between them',targetKey:'tempo_run'},
-  {key:'long',label:'Long run',effort:'level 3 effort',targetKey:'long_run'},
-  {key:'legs',label:'Leg weights',effort:'level 3 effort',targetKey:'weights_legs'},
-  {key:'other',label:'Non-leg weights',effort:'level 2 effort',targetKey:'weights_other'},
+  {key:'recovery',label:'Recovery run',effort:'level 1 effort',targetKey:'recovery_run',level:1},
+  {key:'speed',label:'Tempo or speed run',effort:'level 3 effort · one slot between them',targetKey:'tempo_run',level:3},
+  {key:'long',label:'Long run',effort:'level 3 effort',targetKey:'long_run',level:3},
+  {key:'legs',label:'Leg weights',effort:'level 3 effort',targetKey:'weights_legs',level:3},
+  {key:'other',label:'Non-leg weights',effort:'level 2 effort',targetKey:'weights_other',level:2},
 ] as const;
 
 function workoutKey(e:Entry):string|null{
@@ -76,8 +85,8 @@ function workoutKey(e:Entry):string|null{
   return null;
 }
 
-function Dots({items}:{items:{date:string;tone:Tone}[]}){
-  return <div className="dots" aria-hidden="true">{items.map(d=><span key={d.date} className="dot" style={{background:TONE_COLOR[d.tone]}} title={d.date}/>)}</div>;
+function Dots({items,thin}:{items:{date:string;tone:Tone}[];thin?:boolean}){
+  return <div className={`dots${thin?' thin':''}`} aria-hidden="true">{items.map(d=><span key={d.date} className="dot" style={{background:TONE_COLOR[d.tone]}} title={d.date}/>)}</div>;
 }
 
 function App(){
@@ -105,20 +114,24 @@ function App(){
   },[]);
 
   const today=istToday();
+  const win=useMemo(()=>windowDates(today,range),[today,range]);
 
   const foodByDate=useMemo(()=>{const m=new Map<string,Entry[]>();rows.filter(r=>r.type==='food').forEach(r=>{const a=m.get(r.date)??[];a.push(r);m.set(r.date,a)});return m},[rows]);
   const sleepByDate=useMemo(()=>{const m=new Map<string,number>();rows.forEach(r=>{if(r.sleep!=null)m.set(r.date,r.sleep)});return m},[rows]);
   const weights=useMemo(()=>rows.filter(r=>r.weight_kg!=null).sort((a,b)=>byDate(a.date,b.date)),[rows]);
   const nutByDate=useMemo(()=>{
-    const m=new Map<string,{protein:number|null;fruits:number|null;greens:number[];rice:number[];greenDay:boolean|null}>();
+    const m=new Map<string,Nut>();
     rows.forEach(r=>{
       const has=r.protein_hit!=null||r.fruits_count!=null||r.greens_breakfast!=null||r.greens_lunch!=null||r.greens_dinner!=null||r.rice_lunch_g!=null||r.rice_dinner_g!=null||r.green_day!=null;
       if(!has)return;
-      const cur=m.get(r.date)??{protein:null,fruits:null,greens:[],rice:[],greenDay:null};
+      const cur=m.get(r.date)??{protein:null,fruits:null,gb:null,gl:null,gd:null,rl:null,rd:null,greenDay:null};
       if(r.protein_hit!=null)cur.protein=r.protein_hit;
       if(r.fruits_count!=null)cur.fruits=r.fruits_count;
-      [r.greens_breakfast,r.greens_lunch,r.greens_dinner].forEach(v=>{if(v!=null)cur.greens.push(v)});
-      [r.rice_lunch_g,r.rice_dinner_g].forEach(v=>{if(v!=null)cur.rice.push(v)});
+      if(r.greens_breakfast!=null)cur.gb=r.greens_breakfast;
+      if(r.greens_lunch!=null)cur.gl=r.greens_lunch;
+      if(r.greens_dinner!=null)cur.gd=r.greens_dinner;
+      if(r.rice_lunch_g!=null)cur.rl=r.rice_lunch_g;
+      if(r.rice_dinner_g!=null)cur.rd=r.rice_dinner_g;
       if(r.green_day!=null)cur.greenDay=!!r.green_day;
       m.set(r.date,cur);
     });
@@ -140,48 +153,96 @@ function App(){
     return{deadline,start,target,current,daysLeft,toGo,drop,done,pct,lastWeighIn:weights.at(-1)?.date??null};
   },[goal,weights,today]);
 
+  // ---------- weight ----------
+  const weightPoints=useMemo(()=>{
+    const inWin=weights.filter(r=>win.includes(r.date)).map(r=>({date:r.date,label:fmtDate(r.date),weight:r.weight_kg as number}));
+    if(inWin.length)return inWin;
+    // No weigh-in in this window yet: show the starting weight as the single known point.
+    if(!weights.length&&g.start!=null)return[{date:today,label:fmtDate(today),weight:g.start}];
+    return [];
+  },[weights,win,g.start,today]);
+  const weightTrend=useMemo(()=>linFit(weightPoints.map(p=>p.weight)),[weightPoints]);
+  const weightChart=useMemo(()=>weightPoints.map((p,i)=>({...p,trend:weightTrend[i]})),[weightPoints,weightTrend]);
+  const weightDomain=useMemo(()=>{
+    const vals=weightPoints.map(p=>p.weight);
+    if(g.target!=null)vals.push(g.target);
+    if(!vals.length)return[86,96];
+    const lo=Math.floor(Math.min(...vals))-1,hi=Math.ceil(Math.max(...vals))+1;
+    return[lo,hi];
+  },[weightPoints,g.target]);
+
+  // ---------- nutrition ----------
+  const nutPoints=(n:Nut)=>{
+    let p=0;
+    if(n.protein===1)p++;
+    if(n.fruits!=null&&n.fruits>=2)p++;
+    if(n.gl===1&&n.gd===1)p++;
+    if(n.rl!=null&&n.rd!=null&&n.rl<=120&&n.rd<=120)p++;
+    return p;
+  };
+  const nutDays=useMemo(()=>win.map(d=>{const n=nutByDate.get(d);return{date:d,label:fmtDate(d),answered:!!n,points:n?nutPoints(n):null}}),[win,nutByDate]);
+  const nutLogged=nutDays.filter(d=>d.answered).length;
+  const nutEarned=nutDays.reduce((s,d)=>s+(d.points??0),0);
+  const nutPossible=4*nutLogged;
+  const nutPct=nutPossible?Math.round(nutEarned/nutPossible*1000)/10:null;
+  const nutTone:Tone=nutPct==null?'none':nutPct>=75?'green':nutPct>=50?'orange':'red';
+  const nutTrend=useMemo(()=>linFit(nutDays.map(d=>d.answered?((d.points??0)/4*100):null)),[nutDays]);
+  const nutChart=useMemo(()=>nutDays.map((d,i)=>({...d,pct:d.answered?(d.points??0)/4*100:null,trend:nutTrend[i]})),[nutDays,nutTrend]);
+  const nutToday=nutByDate.get(today)??null;
+  const greensToneOf=(n:Nut):Tone=>{const v=[n.gl,n.gd].filter((x):x is number=>x!=null);if(!v.length)return'none';return v.every(x=>x===1)?'green':v.some(x=>x===1)?'orange':'red'};
+  const riceToneOf=(n:Nut):Tone=>{const v=[n.rl,n.rd].filter((x):x is number=>x!=null);if(!v.length)return'none';return v.every(x=>x<=120)?'green':'red'};
+  const nutTiles=useMemo(()=>{
+    const per=(f:(n:Nut)=>Tone)=>({today:(nutToday?f(nutToday):'none') as Tone,week:win.map(d=>{const n=nutByDate.get(d);return{date:d,tone:(n?f(n):'none') as Tone}})});
+    return[
+      {key:'protein',name:'Protein hit',value:nutToday?.protein==null?'not logged yet':nutToday.protein===1?'Yes':'No',sub:'self reported',...per(n=>n.protein==null?'none':n.protein===1?'green':'red')},
+      {key:'fruits',name:'Fruits, 2 or more',value:nutToday?.fruits==null?'not logged yet':`${nutToday.fruits}`,sub:'count for today',...per(n=>n.fruits==null?'none':n.fruits>=2?'green':n.fruits===1?'orange':'red')},
+      {key:'greens',name:'Greens at lunch and dinner',value:!nutToday||(nutToday.gl==null&&nutToday.gd==null)?'not logged yet':greensToneOf(nutToday)==='green'?'Both meals':greensToneOf(nutToday)==='orange'?'One meal':'Neither meal',sub:'half the plate',...per(greensToneOf)},
+      {key:'rice',name:'Rice at or under 120 g',value:!nutToday||(nutToday.rl==null&&nutToday.rd==null)?'not logged yet':riceToneOf(nutToday)==='green'?'Under 120 g':'Over 120 g',sub:'lunch and dinner',...per(riceToneOf)},
+    ];
+  },[nutToday,win,nutByDate]);
+
   // ---------- cheat days ----------
-  const cheatDays=useMemo(()=>windowDates(today,range).map(d=>({date:d,label:fmtDate(d),level:dayLevelOf(foodByDate.get(d))})),[foodByDate,today,range]);
+  const cheatDays=useMemo(()=>{
+    const base=win.map(d=>({date:d,label:fmtDate(d),level:dayLevelOf(foodByDate.get(d))}));
+    const fit=linFit(base.map(d=>d.level));
+    return base.map((d,i)=>({...d,trend:fit[i]}));
+  },[win,foodByDate]);
   const cheatPenalty=cheatDays.reduce((s,d)=>s+(d.level??0),0);
   const possible=3*range;
   const cheatPct=Math.round((possible-cheatPenalty)/possible*1000)/10;
   const cheatTone:Tone=cheatPct>=86?'green':cheatPct>=67?'orange':'red';
-  const lastJunk=useMemo(()=>{const ds=rows.filter(r=>r.type==='food'&&dayLevelOf([r])!=null&&(dayLevelOf([r])??0)>0).map(r=>r.date).sort();return ds.at(-1)??null},[rows]);
+  const lastJunk=useMemo(()=>{const ds=rows.filter(r=>r.type==='food'&&(dayLevelOf([r])??0)>0).map(r=>r.date).sort();return ds.at(-1)??null},[rows]);
   const daysSinceJunk=lastJunk?Math.max(0,diffDays(lastJunk,today)):null;
+  const hasCheat=cheatDays.some(d=>d.level!=null);
 
   // ---------- sleep ----------
-  const sleepDays=useMemo(()=>windowDates(today,range).map(d=>({date:d,label:fmtDate(d),sleep:sleepByDate.get(d)??null})),[sleepByDate,today,range]);
+  const sleepDays=useMemo(()=>{
+    const base=win.map(d=>({date:d,label:fmtDate(d),sleep:sleepByDate.get(d)??null}));
+    const fit=linFit(base.map(d=>d.sleep));
+    return base.map((d,i)=>({...d,trend:fit[i]}));
+  },[win,sleepByDate]);
   const sleepVals=sleepDays.map(d=>d.sleep).filter((v):v is number=>v!=null);
   const sleepAvg=sleepVals.length?sleepVals.reduce((a,b)=>a+b,0)/sleepVals.length:null;
   const lastSleep=useMemo(()=>{const ds=[...sleepByDate.keys()].sort();const d=ds.at(-1);return d?{date:d,value:sleepByDate.get(d)!}:null},[sleepByDate]);
+  const hasSleep=sleepVals.length>0;
 
-  // ---------- workouts this week (Mon-Sun) ----------
+  // ---------- workouts ----------
   const weekStart=useMemo(()=>{const d=new Date(today+'T12:00:00');const dow=(d.getDay()+6)%7;d.setDate(d.getDate()-dow);return d.toISOString().slice(0,10)},[today]);
   const weekDates=useMemo(()=>windowDates(addDays(weekStart,6),7),[weekStart]);
   const weekWorkouts=useMemo(()=>rows.filter(r=>(r.type==='workout'||!!r.workout)&&weekDates.includes(r.date)),[rows,weekDates]);
-  const workoutCounts=useMemo(()=>{const c:Record<string,number[]>={};WORKOUT_ROWS.forEach(w=>c[w.key]=[]);weekWorkouts.forEach(w=>{const k=workoutKey(w);if(k&&c[k]&&!c[k].includes(w.date))c[k].push(w.date)});return c},[weekWorkouts]);
+  const workoutCounts=useMemo(()=>{const c:Record<string,string[]>={};WORKOUT_ROWS.forEach(w=>c[w.key]=[]);weekWorkouts.forEach(w=>{const k=workoutKey(w);if(k&&c[k]&&!c[k].includes(w.date))c[k].push(w.date)});return c},[weekWorkouts]);
   const workoutDayCount=useMemo(()=>new Set(weekWorkouts.map(w=>w.date)).size,[weekWorkouts]);
   const workoutDayTone:Tone=workoutDayCount>=4?'green':workoutDayCount===3?'orange':'red';
   const unclassified=weekWorkouts.filter(w=>workoutKey(w)==null).length;
 
-  // ---------- nutrition ----------
-  const nutDates=useMemo(()=>windowDates(today,7),[today]);
-  const nutToday=nutByDate.get(today)??null;
-  const greensTone=(vals:number[]):Tone=>{if(!vals.length)return'none';return vals.every(v=>v===1)?'green':vals.some(v=>v===1)?'orange':'red'};
-  const riceTone=(vals:number[]):Tone=>{if(!vals.length)return'none';return vals.every(v=>v<=120)?'green':'red'};
-  const nutTiles=useMemo(()=>{
-    const per=(f:(n:any)=>Tone)=>({today:(nutToday?f(nutToday):'none') as Tone,week:nutDates.map(d=>{const n=nutByDate.get(d);return{date:d,tone:(n?f(n):'none') as Tone}})});
-    const greensOf=(n:any)=>greensTone(n.greens);
-    const riceOf=(n:any)=>riceTone(n.rice);
-    return[
-      {key:'protein',name:'Protein hit',value:nutToday?.protein==null?'not logged yet':nutToday.protein===1?'Yes':'No',sub:'self reported',...per(n=>n.protein==null?'none':n.protein===1?'green':'red')},
-      {key:'fruits',name:'Fruits eaten',value:nutToday?.fruits==null?'not logged yet':`${nutToday.fruits}`,sub:'count for today',...per(n=>n.fruits==null?'none':n.fruits>0?'green':'red')},
-      {key:'greens',name:'Greens on half the plate',value:!nutToday||!nutToday.greens.length?'not logged yet':`${nutToday.greens.filter(v=>v===1).length} of ${nutToday.greens.length} meals`,sub:'breakfast, lunch, dinner',...per(greensOf)},
-      {key:'rice',name:'Rice at or under 120 g',value:!nutToday||!nutToday.rice.length?'not logged yet':riceOf(nutToday)==='green'?'Under 120 g':`Over (${Math.max(...nutToday.rice)} g)`,sub:'lunch and dinner',...per(riceOf)},
-    ];
-  },[nutToday,nutDates,nutByDate]);
-
-  const narrative=`${lastSleep?`${lastSleep.date>=addDays(today,-1)?"Last night's sleep":'Sleep last logged'} ${lastSleep.value}/10${lastSleep.date>=addDays(today,-1)?'':' on '+fmtDate(lastSleep.date)}.`:'Sleep not logged yet.'} ${workoutDayCount} workout day${workoutDayCount===1?'':'s'} this week. ${daysSinceJunk==null?'No junk day logged yet.':`${daysSinceJunk} day${daysSinceJunk===1?'':'s'} since your last junk day.`}`;
+  // level breakdown over the selected window, mapped by workout name
+  const levelDays=useMemo(()=>{
+    const levelOf=(e:Entry)=>{const k=workoutKey(e);const row=WORKOUT_ROWS.find(w=>w.key===k);return row?row.level:null};
+    const byLevel=[1,2,3].map(l=>({label:`L${l}`,level:l,sessions:win.reduce((s,d)=>s+rows.filter(r=>r.date===d&&(r.type==='workout'||!!r.workout)&&levelOf(r)===l).length,0)}));
+    const fit=linFit(byLevel.map(b=>b.sessions));
+    return byLevel.map((b,i)=>({...b,trend:fit[i]}));
+  },[win,rows]);
+  const levelTotal=levelDays.reduce((s,b)=>s+b.sessions,0);
 
   async function upload(f:File|null){
     if(!f)return;
@@ -192,60 +253,66 @@ function App(){
     }catch(e){setErr(e instanceof Error?e.message:'Could not read CSV')}
   }
 
-  const showWeight=SHOW_WEIGHT&&g.start!=null&&g.current!=null;
-  const hasCheat=cheatDays.some(d=>d.level!=null);
-  const hasSleep=sleepVals.length>0;
-  const cheatTicks=[0,1,2,3];
+  const trendLine=(dataKey:string)=><Line isAnimationActive={false} type="linear" dataKey={dataKey} name="Trend" stroke={TREND} strokeWidth={2} strokeDasharray="4 4" dot={false} legendType="none" connectNulls={false}/>;
 
   return <div className="shell">
     <div className="topline">
-      <div className="brand"><span className="brandmark">✳</span> ATLAS <span className="separator">/</span> Naman</div>
+      <div className="brand"><span className="brandmark">✳</span> HABIT RABBIT <span className="separator">/</span> Naman</div>
       <a className="page-link" href="./running.html">Running page <ChevronRight size={13}/></a>
     </div>
 
+    <div className="range-row"><div className="switch"><button className={range===7?'on':''} onClick={()=>setRange(7)}>7 days</button><button className={range===28?'on':''} onClick={()=>setRange(28)}>28 days</button></div></div>
+
     {err&&<div className="error" role="alert">{err}</div>}
     {loading&&<div className="loading">Loading the ledger…</div>}
-    {!loading&&<p className="status-line">{narrative}</p>}
 
-    {/* 1. GOAL */}
-    <article className="wdg">
-      <div className="wdg-head">
-        <div><span className="wdg-eyebrow">01 / the goal</span><h2 className="wdg-title">{kg(g.drop)} kg by {fmtDate(g.deadline)}</h2></div>
-
-      </div>
-      <div className={`goal-metrics${showWeight?'':' two'}`}>
-        {showWeight&&<div className="goal-metric"><span>Current weight</span><b>{`${kg(g.current!)} kg`}</b></div>}
-        {showWeight&&<div className="goal-metric"><span>Kg to go</span><b>{`${kg(g.toGo!)} kg`}</b></div>}
-        {!showWeight&&<div className="goal-metric"><span>Deadline</span><b>{fmtDate(g.deadline)}</b></div>}
-        <div className="goal-metric"><span>Days left</span><b>{g.daysLeft}</b></div>
-      </div>
-      {showWeight
-        ?<div className="bar"><i style={{width:`${g.pct}%`}}/></div>
-        :<div className="goal-cta">Set starting weight</div>}
-      <p className="wdg-foot">
-        {showWeight
-          ?`${kg(g.done??0)} kg down of ${kg(g.drop)} kg · ${g.pct}% there${g.lastWeighIn?` · last weigh-in ${fmtDate(g.lastWeighIn)}`:''}`
-          :'Set your starting weight to start the countdown. Weekly Monday weigh-in.'}
-      </p>
+    {/* 1. WEIGHT */}
+    <article className="wdg weight-card">
+      {weightPoints.length?<div className="chart-wrap tall"><ResponsiveContainer width="100%" height="100%">
+        <LineChart data={weightChart} margin={{top:12,right:18,bottom:0,left:-18}}>
+          <CartesianGrid stroke="#eef3ee" vertical={false}/>
+          <XAxis dataKey="label" tick={{fontSize:9,fill:'#88958e'}} axisLine={false} tickLine={false} interval="preserveStartEnd"/>
+          <YAxis domain={weightDomain} tick={{fontSize:9,fill:'#88958e'}} axisLine={false} tickLine={false} allowDecimals={false}/>
+          <Tooltip contentStyle={{borderRadius:12,border:'1px solid #e1e9e4',fontSize:12}} formatter={(v:any,n:any)=>[`${kg(Number(v))} kg`,n]}/>
+          {g.target!=null&&<ReferenceLine y={g.target} stroke="#c0cec4" strokeWidth={1} strokeDasharray="3 4" label={{value:`${kg(g.target)} kg`,position:'insideTopRight',fontSize:9,fill:'#8b988f'}}/>}
+          <Line isAnimationActive={false} type="monotone" dataKey="weight" name="Weight" stroke="#347e63" strokeWidth={3} dot={{r:4,fill:'#347e63'}} connectNulls/>
+          {trendLine('trend')}
+        </LineChart>
+      </ResponsiveContainer></div>:<div className="empty-note">No weigh-in in the last {range} days yet.</div>}
+      <p className="wdg-caption">{g.start!=null&&g.target!=null?`${kg(g.start)} to ${kg(g.target)} kg by ${fmtDate(g.deadline)}, ${g.daysLeft} days`:`Set a starting weight to chart the drop`}</p>
     </article>
 
     {/* 2. NUTRITION */}
     <article className="wdg">
       <div className="wdg-head">
         <div><span className="wdg-eyebrow">02 / nutrition</span><h2 className="wdg-title">Today's four checks</h2></div>
-        <span className="wdg-note">last 7 days</span>
+        <span className="wdg-note">last {range} days</span>
       </div>
+      <div className="score-row">
+        <div><b className={`score ${nutPct==null?'score-none':`score-${nutTone}`}`}>{nutPct==null?'not logged yet':`${nutPct}%`}</b><span className="score-sub">{nutPossible?`${nutEarned} of ${nutPossible} points`:'no points yet'} · {nutLogged} day{nutLogged===1?'':'s'} logged</span></div>
+        <div className="score-side"><b>{nutToday?`${nutPoints(nutToday)}/4`:'0/4'}</b><span>points today</span></div>
+      </div>
+      {nutLogged>0?<div className="chart-wrap"><ResponsiveContainer width="100%" height="100%">
+        <LineChart data={nutChart} margin={{top:8,right:18,bottom:0,left:-24}}>
+          <CartesianGrid stroke="#eef3ee" vertical={false}/>
+          <XAxis dataKey="label" tick={{fontSize:9,fill:'#88958e'}} axisLine={false} tickLine={false} interval={range===7?0:4}/>
+          <YAxis domain={[0,100]} ticks={[0,50,100]} tick={{fontSize:9,fill:'#88958e'}} axisLine={false} tickLine={false}/>
+          <Tooltip contentStyle={{borderRadius:12,border:'1px solid #e1e9e4',fontSize:12}} formatter={(v:any,n:any)=>[`${Math.round(Number(v))}%`,n]}/>
+          <Line isAnimationActive={false} type="monotone" dataKey="pct" name="Nutrition" stroke="#4f9e78" strokeWidth={3} connectNulls={false} dot={{r:3,fill:'#4f9e78'}}/>
+          {trendLine('trend')}
+        </LineChart>
+      </ResponsiveContainer></div>:<div className="empty-note">No nutrition answers in the last {range} days yet.</div>}
       <div className="nut-grid">
         {nutTiles.map(t=>(
           <div key={t.key} className={`nut-tile ${t.today}`}>
             <span className="nut-name">{t.name}</span>
             <b className="nut-value">{t.value}</b>
             <span className="nut-sub">{t.sub}</span>
-            <Dots items={t.week}/>
+            <Dots items={t.week} thin={range>7}/>
           </div>
         ))}
       </div>
-      <p className="wdg-foot">Green day means all four checks true and no level 2 or 3 junk day. {nutToday?.greenDay===true?'Today is a green day.':nutToday?.greenDay===false?'Today is not a green day yet.':''}</p>
+      <p className="wdg-foot">Four points a day: protein hit, two or more fruits, greens at both lunch and dinner, rice at or under 120 g at both meals. Days with no nutrition answer are left out of both sides of the percentage.</p>
     </article>
 
     {/* 3. CHEAT DAYS */}
@@ -259,15 +326,16 @@ function App(){
         <div className="score-side"><b>{daysSinceJunk==null?'none':daysSinceJunk}</b><span>{daysSinceJunk==null?'no junk day logged yet':`day${daysSinceJunk===1?'':'s'} since your last junk day`}</span></div>
       </div>
       {hasCheat?<div className="chart-wrap"><ResponsiveContainer width="100%" height="100%">
-        <BarChart data={cheatDays} margin={{top:8,right:18,bottom:0,left:-30}}>
+        <ComposedChart data={cheatDays} margin={{top:8,right:18,bottom:0,left:-30}}>
           <CartesianGrid stroke="#eef3ee" vertical={false}/>
           <XAxis dataKey="label" tick={{fontSize:9,fill:'#88958e'}} axisLine={false} tickLine={false} interval={range===7?0:4}/>
-          <YAxis domain={[0,3]} ticks={cheatTicks} tick={{fontSize:9,fill:'#88958e'}} axisLine={false} tickLine={false}/>
+          <YAxis domain={[0,3]} ticks={[0,1,2,3]} tick={{fontSize:9,fill:'#88958e'}} axisLine={false} tickLine={false}/>
           <Tooltip contentStyle={{borderRadius:12,border:'1px solid #e1e9e4',fontSize:12}} cursor={{fill:'#f4f8f4'}} formatter={(v:any)=>{const n=Number(v);return[`level ${n} · ${levelLabel(n)}`,'Junk day']}}/>
           <Bar isAnimationActive={false} dataKey="level" name="Junk level" radius={[5,5,0,0]} maxBarSize={26}>
             {cheatDays.map(d=><Cell key={d.date} fill={d.level===3?'#d4564c':d.level===2?'#e39a3c':d.level===1?'#f2c94c':'#eef3ee'}/>)}
           </Bar>
-        </BarChart>
+          {trendLine('trend')}
+        </ComposedChart>
       </ResponsiveContainer></div>:<div className="empty-note">No junk day logged in the last {range} days. Nothing to chart yet.</div>}
       <p className="wdg-foot">Three points a day, minus the level of each junk day. Days with no food log keep their points by design, not because they are verified clean.</p>
     </article>
@@ -275,9 +343,23 @@ function App(){
     {/* 4. WORKOUTS */}
     <article className="wdg">
       <div className="wdg-head">
-        <div><span className="wdg-eyebrow">04 / workouts</span><h2 className="wdg-title">This week by type</h2></div>
-        <span className={`wdg-chip ${workoutDayTone}`}>{workoutDayCount} of 7 days · goal 4</span>
+        <div><span className="wdg-eyebrow">04 / workouts</span><h2 className="wdg-title">Effort mix</h2></div>
+        <span className="wdg-note">sessions, last {range} days</span>
       </div>
+      {levelTotal>0?<div className="chart-wrap"><ResponsiveContainer width="100%" height="100%">
+        <ComposedChart data={levelDays} margin={{top:8,right:18,bottom:0,left:-30}}>
+          <CartesianGrid stroke="#eef3ee" vertical={false}/>
+          <XAxis dataKey="label" tick={{fontSize:10,fill:'#88958e'}} axisLine={false} tickLine={false}/>
+          <YAxis allowDecimals={false} tick={{fontSize:9,fill:'#88958e'}} axisLine={false} tickLine={false}/>
+          <Tooltip contentStyle={{borderRadius:12,border:'1px solid #e1e9e4',fontSize:12}} cursor={{fill:'#f4f8f4'}} formatter={(v:any)=>{const n=Number(v);return[`${n} session${n===1?'':'s'}`,'This level']}}/>
+          <Bar isAnimationActive={false} dataKey="sessions" name="Sessions" radius={[5,5,0,0]} maxBarSize={44}>
+            {levelDays.map(b=><Cell key={b.level} fill={b.level===1?'#4f9e78':b.level===2?'#e39a3c':'#d4564c'}/>)}
+          </Bar>
+          {trendLine('trend')}
+        </ComposedChart>
+      </ResponsiveContainer></div>:<div className="empty-note">No workouts in the last {range} days yet.</div>}
+      <p className="wdg-foot">Level 1 is a recovery run. Level 2 is non-leg weights. Level 3 is tempo, speed, long run or leg weights.</p>
+      <div className="wk-head"><span className="wdg-eyebrow">this week by type</span><span className={`wdg-chip ${workoutDayTone}`}>{workoutDayCount} of 7 days · goal 4</span></div>
       <div className="wk-list">
         {WORKOUT_ROWS.map(w=>{
           const dates=workoutCounts[w.key]??[];
@@ -312,13 +394,13 @@ function App(){
           <YAxis domain={[0,10]} ticks={[0,5,10]} tick={{fontSize:9,fill:'#88958e'}} axisLine={false} tickLine={false}/>
           <Tooltip contentStyle={{borderRadius:12,border:'1px solid #e1e9e4',fontSize:12}} formatter={(v:any)=>[`${v}/10`,'Sleep']}/>
           <Line isAnimationActive={false} type="monotone" dataKey="sleep" name="Sleep" stroke="#4f9e78" strokeWidth={3} connectNulls={false} dot={{r:3,fill:'#4f9e78'}}/>
+          {trendLine('trend')}
         </LineChart>
       </ResponsiveContainer></div>:<div className="empty-note">No sleep ratings in the last {range} days yet.</div>}
       <p className="wdg-foot">Self reported, 1 to 10. Gaps mean no answer, not a bad night.</p>
     </article>
 
     <div className="tools-row">
-      <div className="switch"><button className={range===7?'on':''} onClick={()=>setRange(7)}>7 days</button><button className={range===28?'on':''} onClick={()=>setRange(28)}>28 days</button></div>
       <label className="import"><Upload size={13}/> Import ledger CSV<input type="file" accept=".csv,text/csv" onChange={e=>upload(e.target.files?.[0]||null)}/></label>
     </div>
     {importNote&&<p className="wdg-foot">{importNote}</p>}

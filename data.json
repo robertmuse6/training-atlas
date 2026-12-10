@@ -2907,5 +2907,26 @@
     "weight_kg": null,
     "green_day": null,
     "workout_type_normalized": null
+  },
+  {
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": 94,
+    "green_day": null,
+    "workout_type_normalized": null,
+    "date": "2026-12-10",
+    "type": "weight",
+    "sleep": null,
+    "energy": null,
+    "soreness": null,
+    "workout": null,
+    "minutes": null,
+    "distance": null,
+    "incline": null
   }
 ]
