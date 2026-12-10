@@ -57,7 +57,7 @@ const levelLabel=(l:number|null)=>l===3?'multiple':l===2?'meal':l===1?'snack':''
 
 const WORKOUT_ROWS=[
   {key:'recovery',label:'Recovery run',effort:'level 1 effort',targetKey:'recovery_run'},
-  {key:'speed',label:'Tempo or speed run',effort:'level 3 effort',targetKey:'tempo_speed'},
+  {key:'speed',label:'Tempo or speed run',effort:'level 3 effort · one slot between them',targetKey:'tempo_run'},
   {key:'long',label:'Long run',effort:'level 3 effort',targetKey:'long_run'},
   {key:'legs',label:'Leg weights',effort:'level 3 effort',targetKey:'weights_legs'},
   {key:'other',label:'Non-leg weights',effort:'level 2 effort',targetKey:'weights_other'},
@@ -281,7 +281,10 @@ function App(){
       <div className="wk-list">
         {WORKOUT_ROWS.map(w=>{
           const dates=workoutCounts[w.key]??[];
-          const target=goal?.workout_targets?.[w.targetKey]??null;
+          const t=goal?.workout_targets;
+          const target=w.key==='speed'
+            ?(t?.tempo_run==null&&t?.speed_run==null?null:Math.max(t?.tempo_run??0,t?.speed_run??0))
+            :t?.[w.targetKey]??null;
           return <div className="wk-row" key={w.key}>
             <div><div className="wk-name">{w.label}</div><div className="wk-effort">{w.effort}</div></div>
             <div className="wk-count">{dates.length}{target!=null?<small> / {target}</small>:<small> · no target set</small>}</div>
@@ -289,7 +292,7 @@ function App(){
           </div>
         })}
       </div>
-      <p className="wdg-foot">Week runs Monday to Sunday, {fmtDate(weekStart)} to {fmtDate(addDays(weekStart,6))}. Four workout days a week is green, three is orange, fewer is red.{unclassified>0?` ${unclassified} activit${unclassified===1?'y':'ies'} this week had no recognised type, so ${unclassified===1?'it is':'they are'} counted in the day total only.`:''}</p>
+      <p className="wdg-foot">Week runs Monday to Sunday, {fmtDate(weekStart)} to {fmtDate(addDays(weekStart,6))}. Four workout days a week is green, three is orange, fewer is red. Tempo and speed share one slot: one of the two in a week.{unclassified>0?` ${unclassified} activit${unclassified===1?'y':'ies'} this week had no recognised type, so ${unclassified===1?'it is':'they are'} counted in the day total only.`:''}</p>
     </article>
 
     {/* 5. SLEEP */}

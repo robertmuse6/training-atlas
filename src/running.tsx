@@ -46,7 +46,7 @@ function App(){
   return<div className="shell">
     <div className="topline">
       <div className="brand"><span className="brandmark"><Footprints size={16}/></span>TRAINING ATLAS<span className="separator">·</span>RUNNING</div>
-      <div className="private-pill">PUBLIC PAGE · PAGE 1 UNCHANGED</div>
+      <div className="private-pill">PUBLIC PAGE · DAILY ATLAS + RUNNING</div>
     </div>
     <header>
       <div>
@@ -137,7 +137,7 @@ function App(){
     </div>
 
     <footer>
-      <ClipboardCheck size={12}/> Data: nightly pull from Garmin Connect into the private ledger; only these computed metrics are public. Watch: Forerunner 265. Updated {data.updated.slice(0,10)}. <a href="./index.html">Page 1: daily atlas</a> stays exactly as it is.
+      <ClipboardCheck size={12}/> Data: nightly pull from Garmin Connect into the private ledger; only these computed metrics are public. Watch: Forerunner 265. Updated {data.updated.slice(0,10)}. <a href="./index.html">Page 1: daily atlas</a> holds the daily habit widgets.
     </footer>
   </div>;
 }

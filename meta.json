@@ -3,7 +3,15 @@
     "weight_start_kg": null,
     "weight_goal_kg": null,
     "deadline": "2027-01-15",
-    "days_left": 36
+    "days_left": 36,
+    "workout_targets": {
+      "recovery_run": 1,
+      "tempo_run": 1,
+      "speed_run": 1,
+      "long_run": 1,
+      "weights_legs": 1,
+      "weights_other": 1
+    }
   },
   "updated_at": "2026-12-10T00:00:00"
 }
