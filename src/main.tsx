@@ -184,14 +184,16 @@ function App(){
     if(n.rl!=null&&n.rd!=null&&n.rl<=120&&n.rd<=120)p++;
     return p;
   };
-  const nutDays=useMemo(()=>win.map(d=>{const n=nutByDate.get(d);return{date:d,label:fmtDate(d),answered:!!n,points:n?nutPoints(n):null}}),[win,nutByDate]);
-  const nutLogged=nutDays.filter(d=>d.answered).length;
-  const nutEarned=nutDays.reduce((s,d)=>s+(d.points??0),0);
+  // A day counts toward the percentage only once it is finished: all four checks answered, or the date has moved on.
+  const nutDone=(n:Nut)=>n.protein!=null&&n.fruits!=null&&n.gl!=null&&n.gd!=null&&n.rl!=null&&n.rd!=null;
+  const nutDays=useMemo(()=>win.map(d=>{const n=nutByDate.get(d);const done=!!n&&nutDone(n);return{date:d,label:fmtDate(d),answered:!!n,done,scored:!!n&&(d!==today||done),points:n?nutPoints(n):null}}),[win,nutByDate,today]);
+  const nutLogged=nutDays.filter(d=>d.scored).length;
+  const nutEarned=nutDays.reduce((s,d)=>s+(d.scored?(d.points??0):0),0);
   const nutPossible=4*nutLogged;
   const nutPct=nutPossible?Math.round(nutEarned/nutPossible*1000)/10:null;
   const nutTone:Tone=nutPct==null?'none':nutPct>=75?'green':nutPct>=50?'orange':'red';
-  const nutTrend=useMemo(()=>linFit(nutDays.map(d=>d.answered?((d.points??0)/4*100):null)),[nutDays]);
-  const nutChart=useMemo(()=>nutDays.map((d,i)=>({...d,pct:d.answered?(d.points??0)/4*100:null,trend:nutTrend[i]})),[nutDays,nutTrend]);
+  const nutTrend=useMemo(()=>linFit(nutDays.map(d=>d.scored?((d.points??0)/4*100):null)),[nutDays]);
+  const nutChart=useMemo(()=>nutDays.map((d,i)=>({...d,pct:d.scored?(d.points??0)/4*100:null,trend:nutTrend[i]})),[nutDays,nutTrend]);
   const nutToday=nutByDate.get(today)??null;
   const greensToneOf=(n:Nut):Tone=>{const v=[n.gl,n.gd].filter((x):x is number=>x!=null);if(!v.length)return'none';return v.every(x=>x===1)?'green':v.some(x=>x===1)?'orange':'red'};
   const riceToneOf=(n:Nut):Tone=>{const v=[n.rl,n.rd].filter((x):x is number=>x!=null);if(!v.length)return'none';return v.every(x=>x<=120)?'green':'red'};
@@ -295,7 +297,7 @@ function App(){
       </div>
       <div className="score-row">
         <div><b className={`score ${nutPct==null?'score-none':`score-${nutTone}`}`}>{nutPct==null?'not logged yet':`${nutPct}%`}</b><span className="score-sub">{nutPossible?`${nutEarned} of ${nutPossible} points`:'no points yet'} · {nutLogged} day{nutLogged===1?'':'s'} logged</span></div>
-        <div className="score-side"><b>{nutToday?`${nutPoints(nutToday)}/4`:'–'}</b><span>points today</span></div>
+        <div className="score-side side-neutral"><b>{nutToday?`${nutPoints(nutToday)} of 4`:'–'}</b><span>{nutToday?'so far today':'nothing logged today'}</span></div>
       </div>
       {nutLogged>0?<div className="chart-wrap"><ResponsiveContainer width="100%" height="100%">
         <LineChart data={nutChart} margin={{top:8,right:18,bottom:0,left:-24}}>
@@ -306,7 +308,7 @@ function App(){
           <Line isAnimationActive={false} type="monotone" dataKey="pct" name="Nutrition" stroke="#4f9e78" strokeWidth={3} connectNulls={false} dot={{r:3,fill:'#4f9e78'}}/>
           {trendLine('trend')}
         </LineChart>
-      </ResponsiveContainer></div>:<div className="empty-note">No nutrition answers in the last {range} days yet.</div>}
+      </ResponsiveContainer></div>:<div className="empty-note">{nutToday?'Today is still open. A day joins the percentage once all four checks are answered.':'No nutrition answers in the last '+range+' days yet.'}</div>}
       <div className="nut-grid">
         {nutTiles.map(t=>(
           <div key={t.key} className={`nut-tile ${t.today}`}>
@@ -357,9 +359,7 @@ function App(){
             <XAxis dataKey="label" tick={{fontSize:10,fill:'#88958e'}} axisLine={false} tickLine={false}/>
             <YAxis allowDecimals={false} tick={{fontSize:9,fill:'#88958e'}} axisLine={false} tickLine={false}/>
             <Tooltip contentStyle={{borderRadius:12,border:'1px solid #e1e9e4',fontSize:12}} cursor={{fill:'#f4f8f4'}} formatter={(v:any)=>{const n=Number(v);return[`${n} session${n===1?'':'s'}`,'This level']}}/>
-            <Bar isAnimationActive={false} dataKey="sessions" name="Sessions" radius={[5,5,0,0]} maxBarSize={44}>
-              {levelDays.map(b=><Cell key={b.level} fill={b.level===1?'#4f9e78':b.level===2?'#e39a3c':'#d4564c'}/>)}
-            </Bar>
+            <Bar isAnimationActive={false} dataKey="sessions" name="Sessions" fill="#9cb7a6" radius={[5,5,0,0]} maxBarSize={44}/>
           </BarChart>
       </ResponsiveContainer></div>:<div className="empty-note">No workouts in the last {range} days yet.</div>}
       <p className="wdg-foot">Level 1 is a recovery run. Level 2 is non-leg weights. Level 3 is tempo, speed, long run or leg weights.</p>
