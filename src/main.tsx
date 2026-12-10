@@ -245,13 +245,6 @@ function App(){
     return byLevel.map((b,i)=>({...b,trend:fit[i]}));
   },[win,rows]);
   const levelTotal=levelDays.reduce((s,b)=>s+b.sessions,0);
-  // Real time series: sessions per day across the window. A day with no session is a true zero, not a gap.
-  const sessionDays=useMemo(()=>{
-    const base=win.map(d=>({date:d,label:fmtDate(d),sessions:rows.filter(r=>r.date===d&&(r.type==='workout'||!!r.workout)).length}));
-    const fit=linFit(base.map(b=>b.sessions));
-    return base.map((b,i)=>({...b,trend:fit[i]}));
-  },[win,rows]);
-  const sessionTotal=sessionDays.reduce((s,d)=>s+d.sessions,0);
 
   async function upload(f:File|null){
     if(!f)return;
@@ -277,6 +270,7 @@ function App(){
 
     {/* 1. WEIGHT */}
     <article className="wdg weight-card">
+      <div className="wdg-head"><div><span className="wdg-eyebrow">01 / the goal</span></div></div>
       {weightPoints.length?<div className="chart-wrap tall"><ResponsiveContainer width="100%" height="100%">
         <LineChart data={weightChart} margin={{top:12,right:18,bottom:0,left:-18}}>
           <CartesianGrid stroke="#eef3ee" vertical={false}/>
@@ -355,21 +349,8 @@ function App(){
         <div><span className="wdg-eyebrow">04 / workouts</span><h2 className="wdg-title">Effort mix</h2></div>
         <span className="wdg-note">sessions, last {range} days</span>
       </div>
-      {sessionTotal>0?<>
-        <div className="wk-sub">sessions per day</div>
-        <div className="chart-wrap"><ResponsiveContainer width="100%" height="100%">
-          <ComposedChart data={sessionDays} margin={{top:8,right:18,bottom:0,left:-30}}>
-            <CartesianGrid stroke="#eef3ee" vertical={false}/>
-            <XAxis dataKey="label" tick={{fontSize:9,fill:'#88958e'}} axisLine={false} tickLine={false} interval={range===7?0:4}/>
-            <YAxis allowDecimals={false} tick={{fontSize:9,fill:'#88958e'}} axisLine={false} tickLine={false}/>
-            <Tooltip contentStyle={{borderRadius:12,border:'1px solid #e1e9e4',fontSize:12}} cursor={{fill:'#f4f8f4'}} formatter={(v:any)=>[`${Number(v)} session${Number(v)===1?'':'s'}`,'That day']}/>
-            <Bar isAnimationActive={false} dataKey="sessions" name="Sessions" fill="#4f9e78" radius={[5,5,0,0]} maxBarSize={22}/>
-            {trendLine('trend')}
-          </ComposedChart>
-        </ResponsiveContainer></div>
-        <div className="wk-sub">by effort level, same window</div>
-        <div className="chart-wrap mini"><ResponsiveContainer width="100%" height="100%">
-          <BarChart data={levelDays} margin={{top:6,right:18,bottom:0,left:-30}}>
+      {levelTotal>0?<div className="chart-wrap"><ResponsiveContainer width="100%" height="100%">
+          <BarChart data={levelDays} margin={{top:8,right:18,bottom:0,left:-30}}>
             <CartesianGrid stroke="#eef3ee" vertical={false}/>
             <XAxis dataKey="label" tick={{fontSize:10,fill:'#88958e'}} axisLine={false} tickLine={false}/>
             <YAxis allowDecimals={false} tick={{fontSize:9,fill:'#88958e'}} axisLine={false} tickLine={false}/>
@@ -378,8 +359,7 @@ function App(){
               {levelDays.map(b=><Cell key={b.level} fill={b.level===1?'#4f9e78':b.level===2?'#e39a3c':'#d4564c'}/>)}
             </Bar>
           </BarChart>
-        </ResponsiveContainer></div>
-      </>:<div className="empty-note">No workouts in the last {range} days yet.</div>}
+      </ResponsiveContainer></div>:<div className="empty-note">No workouts in the last {range} days yet.</div>}
       <p className="wdg-foot">Level 1 is a recovery run. Level 2 is non-leg weights. Level 3 is tempo, speed, long run or leg weights.</p>
       <div className="wk-head"><span className="wdg-eyebrow">this week by type</span><span className={`wdg-chip ${workoutDayTone}`}>{workoutDayCount} of 7 days · goal 4</span></div>
       <div className="wk-list">
