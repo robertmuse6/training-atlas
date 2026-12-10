@@ -4,7 +4,7 @@ import{BarChart,Bar,LineChart,Line,ComposedChart,XAxis,YAxis,CartesianGrid,Toolt
 import{Upload,Info,ChevronRight}from'lucide-react';
 import './style.css';
 
-type Entry={date:string;type:string;sleep:number|null;energy:number|null;soreness:number|null;workout:string;minutes:number|null;distance:number|null;incline:number|null;item?:string;level?:number|null;day_level?:number|null;notes?:string;protein_hit?:number|null;fruits_count?:number|null;greens_breakfast?:number|null;greens_lunch?:number|null;greens_dinner?:number|null;rice_lunch_g?:number|null;rice_dinner_g?:number|null;weight_kg?:number|null;green_day?:boolean|null;workout_type?:string|null;workout_type_normalized?:string|null};
+type Entry={date:string;type:string;sleep:number|null;energy:number|null;soreness:number|null;workout:string;minutes:number|null;distance:number|null;incline:number|null;item?:string;level?:number|null;day_level?:number|null;notes?:string;protein_hit?:number|boolean|null;fruits_count?:number|boolean|null;greens_breakfast?:number|boolean|null;greens_lunch?:number|boolean|null;greens_dinner?:number|boolean|null;rice_lunch_g?:number|boolean|null;rice_dinner_g?:number|boolean|null;weight_kg?:number|null;green_day?:boolean|null;workout_type?:string|null;workout_type_normalized?:string|null};
 type Goal={weight_start_kg?:number|null;weight_goal_kg?:number|null;deadline?:string|null;days_left?:number|null;workout_targets?:Record<string,number>|null};
 type Tone='green'|'orange'|'red'|'none';
 type Nut={protein:number|null;fruits:number|null;gb:number|null;gl:number|null;gd:number|null;rl:number|null;rd:number|null;greenDay:boolean|null};
@@ -39,6 +39,8 @@ function readPayload(j:any):{rows:Entry[];goal:Goal|null}{
   throw Error('Invalid data file');
 }
 
+const bitOf=(v:unknown):number|null=>v==null?null:(v===true||v===1||v==='true'?1:v===false||v===0||v==='false'?0:null);
+const numOf=(v:unknown):number|null=>v==null?null:(v===true?1:v===false?0:(Number.isFinite(Number(v))?Number(v):null));
 const parseNum=(x:string)=>x.trim()===''?null:Number.isFinite(Number(x))?Number(x):null;
 function parseCSV(s:string){
   const lines:string[][]=[];let row:string[]=[],cell='',quoted=false;
@@ -127,13 +129,13 @@ function App(){
       const has=r.protein_hit!=null||r.fruits_count!=null||r.greens_breakfast!=null||r.greens_lunch!=null||r.greens_dinner!=null||r.rice_lunch_g!=null||r.rice_dinner_g!=null||r.green_day!=null;
       if(!has)return;
       const cur=m.get(r.date)??{protein:null,fruits:null,gb:null,gl:null,gd:null,rl:null,rd:null,greenDay:null};
-      if(r.protein_hit!=null)cur.protein=r.protein_hit;
-      if(r.fruits_count!=null)cur.fruits=r.fruits_count;
-      if(r.greens_breakfast!=null)cur.gb=r.greens_breakfast;
-      if(r.greens_lunch!=null)cur.gl=r.greens_lunch;
-      if(r.greens_dinner!=null)cur.gd=r.greens_dinner;
-      if(r.rice_lunch_g!=null)cur.rl=r.rice_lunch_g;
-      if(r.rice_dinner_g!=null)cur.rd=r.rice_dinner_g;
+      if(r.protein_hit!=null)cur.protein=bitOf(r.protein_hit);
+      if(r.fruits_count!=null)cur.fruits=numOf(r.fruits_count);
+      if(r.greens_breakfast!=null)cur.gb=bitOf(r.greens_breakfast);
+      if(r.greens_lunch!=null)cur.gl=bitOf(r.greens_lunch);
+      if(r.greens_dinner!=null)cur.gd=bitOf(r.greens_dinner);
+      if(r.rice_lunch_g!=null)cur.rl=numOf(r.rice_lunch_g);
+      if(r.rice_dinner_g!=null)cur.rd=numOf(r.rice_dinner_g);
       if(r.green_day!=null)cur.greenDay=!!r.green_day;
       m.set(r.date,cur);
     });
