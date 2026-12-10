@@ -115,3 +115,5 @@ footer{margin-top:16px;padding-top:14px;border-top:1px solid #e3ebe4;font-size:1
 .wk-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0 2px}
 .wk-head .wdg-eyebrow{white-space:nowrap}
 .score-row b.score-none{font-size:15px;font-weight:700;color:#8b988f}
+.wk-sub{font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#74917e;margin:12px 0 0}
+.wdg .chart-wrap.mini{height:96px;margin-top:2px}
