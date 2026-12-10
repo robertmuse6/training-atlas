@@ -4,11 +4,14 @@ import{BarChart,Bar,LineChart,Line,XAxis,YAxis,CartesianGrid,Tooltip,ResponsiveC
 import{Moon,UtensilsCrossed,Activity,Target,Upload,Info,ChevronRight}from'lucide-react';
 import './style.css';
 
-type Entry={date:string;type:string;sleep:number|null;energy:number|null;soreness:number|null;workout:string;minutes:number|null;distance:number|null;incline:number|null;item?:string;level?:number|null;day_level?:number|null;notes?:string;protein_hit?:number|null;fruits_count?:number|null;greens_breakfast?:number|null;greens_lunch?:number|null;greens_dinner?:number|null;rice_lunch_g?:number|null;rice_dinner_g?:number|null;weight_kg?:number|null;green_day?:boolean|null;workout_type?:string|null};
+type Entry={date:string;type:string;sleep:number|null;energy:number|null;soreness:number|null;workout:string;minutes:number|null;distance:number|null;incline:number|null;item?:string;level?:number|null;day_level?:number|null;notes?:string;protein_hit?:number|null;fruits_count?:number|null;greens_breakfast?:number|null;greens_lunch?:number|null;greens_dinner?:number|null;rice_lunch_g?:number|null;rice_dinner_g?:number|null;weight_kg?:number|null;green_day?:boolean|null;workout_type?:string|null;workout_type_normalized?:string|null};
 type Goal={weight_start_kg?:number|null;weight_goal_kg?:number|null;deadline?:string|null;days_left?:number|null;workout_targets?:Record<string,number>|null};
 type Tone='green'|'orange'|'red'|'none';
 
 const TONE_COLOR:{[k in Tone]:string}={green:'#4f9e78',orange:'#e39a3c',red:'#d4564c',none:'#dde5de'};
+// Body weight is not public: the goal widget stays in its "set starting weight" state
+// until the parent supplies the value and turns this on.
+const SHOW_WEIGHT=false;
 
 const byDate=(a:string,b:string)=>a.localeCompare(b);
 const fmtDate=(s:string)=>new Date(s+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'});
@@ -61,7 +64,7 @@ const WORKOUT_ROWS=[
 ] as const;
 
 function workoutKey(e:Entry):string|null{
-  const raw=(e.workout_type??'').toString().toLowerCase().replace(/[\s-]+/g,'_');
+  const raw=(e.workout_type_normalized??e.workout_type??'').toString().toLowerCase().replace(/[\s-]+/g,'_');
   const w=(e.workout??'').toString().toLowerCase();
   const s=`${raw} ${w}`.trim();
   if(!s)return null;
@@ -70,7 +73,7 @@ function workoutKey(e:Entry):string|null{
   if(/tempo|speed|interval/.test(s))return'speed';
   if(/weights_legs|leg|squat|deadlift|lunge|calf/.test(s))return'legs';
   if(/weights_other|strength|weight|chest|tricep|bicep|back|shoulder|push|pull|core|abs/.test(s))return'other';
-  return'other';
+  return null;
 }
 
 function Dots({items}:{items:{date:string;tone:Tone}[]}){
@@ -159,6 +162,7 @@ function App(){
   const workoutCounts=useMemo(()=>{const c:Record<string,number[]>={};WORKOUT_ROWS.forEach(w=>c[w.key]=[]);weekWorkouts.forEach(w=>{const k=workoutKey(w);if(k&&c[k]&&!c[k].includes(w.date))c[k].push(w.date)});return c},[weekWorkouts]);
   const workoutDayCount=useMemo(()=>new Set(weekWorkouts.map(w=>w.date)).size,[weekWorkouts]);
   const workoutDayTone:Tone=workoutDayCount>=4?'green':workoutDayCount===3?'orange':'red';
+  const unclassified=weekWorkouts.filter(w=>workoutKey(w)==null).length;
 
   // ---------- nutrition ----------
   const nutDates=useMemo(()=>windowDates(today,7),[today]);
@@ -188,6 +192,7 @@ function App(){
     }catch(e){setErr(e instanceof Error?e.message:'Could not read CSV')}
   }
 
+  const showWeight=SHOW_WEIGHT&&g.start!=null&&g.current!=null;
   const hasCheat=cheatDays.some(d=>d.level!=null);
   const hasSleep=sleepVals.length>0;
   const cheatTicks=[0,1,2,3];
@@ -206,22 +211,21 @@ function App(){
     <article className="wdg">
       <div className="wdg-head">
         <div><span className="wdg-eyebrow">01 / the goal</span><h2 className="wdg-title">{kg(g.drop)} kg by {fmtDate(g.deadline)}</h2></div>
-        <span className="wdg-note">{g.daysLeft} days left</span>
+
       </div>
-      <div className="goal-metrics">
-        <div className="goal-metric"><span>Current weight</span><b>{g.current!=null?`${kg(g.current)} kg`:'not set'}</b></div>
-        <div className="goal-metric"><span>Kg to go</span><b>{g.toGo!=null?`${kg(g.toGo)} kg`:'not set'}</b></div>
+      <div className={`goal-metrics${showWeight?'':' two'}`}>
+        {showWeight&&<div className="goal-metric"><span>Current weight</span><b>{`${kg(g.current!)} kg`}</b></div>}
+        {showWeight&&<div className="goal-metric"><span>Kg to go</span><b>{`${kg(g.toGo!)} kg`}</b></div>}
+        {!showWeight&&<div className="goal-metric"><span>Deadline</span><b>{fmtDate(g.deadline)}</b></div>}
         <div className="goal-metric"><span>Days left</span><b>{g.daysLeft}</b></div>
       </div>
-      {g.start==null
-        ?<div className="goal-cta">Set starting weight</div>
-        :<div className="bar"><i style={{width:`${g.pct}%`}}/></div>}
+      {showWeight
+        ?<div className="bar"><i style={{width:`${g.pct}%`}}/></div>
+        :<div className="goal-cta">Set starting weight</div>}
       <p className="wdg-foot">
-        {g.start==null
-          ?'Set your starting weight to start the countdown. Weekly Monday weigh-in.'
-          :g.current==null
-            ?`Starting weight ${kg(g.start)} kg. Log a Monday weigh-in to track the drop.`
-            :`${kg(g.done??0)} kg down of ${kg(g.drop)} kg · ${g.pct}% there${g.lastWeighIn?` · last weigh-in ${fmtDate(g.lastWeighIn)}`:''}`}
+        {showWeight
+          ?`${kg(g.done??0)} kg down of ${kg(g.drop)} kg · ${g.pct}% there${g.lastWeighIn?` · last weigh-in ${fmtDate(g.lastWeighIn)}`:''}`
+          :'Set your starting weight to start the countdown. Weekly Monday weigh-in.'}
       </p>
     </article>
 
@@ -285,7 +289,7 @@ function App(){
           </div>
         })}
       </div>
-      <p className="wdg-foot">Week runs Monday to Sunday, {fmtDate(weekStart)} to {fmtDate(addDays(weekStart,6))}. Four workout days a week is green, three is orange, fewer is red.</p>
+      <p className="wdg-foot">Week runs Monday to Sunday, {fmtDate(weekStart)} to {fmtDate(addDays(weekStart,6))}. Four workout days a week is green, three is orange, fewer is red.{unclassified>0?` ${unclassified} activit${unclassified===1?'y':'ies'} this week had no recognised type, so ${unclassified===1?'it is':'they are'} counted in the day total only.`:''}</p>
     </article>
 
     {/* 5. SLEEP */}

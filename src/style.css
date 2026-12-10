@@ -104,3 +104,5 @@ footer{margin-top:16px;padding-top:14px;border-top:1px solid #e3ebe4;font-size:1
 
 .nut-tile.none .nut-value{font-size:13px;font-weight:700;color:#8b988f}
 .goal-cta{margin-top:12px;border:1px dashed #cfe0d4;background:#f4f9f5;border-radius:12px;padding:12px;font-size:12px;font-weight:700;color:#3f7a5e;text-align:center}
+.goal-metrics.two{grid-template-columns:1fr 1fr}
+.goal-metrics.two .goal-metric b{font-size:15px}

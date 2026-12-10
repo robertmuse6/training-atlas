@@ -9,7 +9,17 @@
     "minutes": null,
     "distance": 5,
     "incline": null,
-    "notes": "First untimed 5K with Dia"
+    "notes": "First untimed 5K with Dia",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-09-25",
@@ -21,7 +31,17 @@
     "minutes": 30,
     "distance": 5,
     "incline": null,
-    "notes": "5K in 30 minutes"
+    "notes": "5K in 30 minutes",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-09-25",
@@ -32,7 +52,17 @@
     "workout": "triceps",
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": "weights_other"
   },
   {
     "date": "2026-09-26",
@@ -43,7 +73,17 @@
     "workout": "biceps",
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": "weights_other"
   },
   {
     "date": "2026-09-26",
@@ -54,7 +94,17 @@
     "workout": "incline walk",
     "minutes": 20,
     "distance": null,
-    "incline": 15
+    "incline": 15,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-09-28",
@@ -65,7 +115,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-09-29",
@@ -76,7 +136,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-09-30",
@@ -87,7 +157,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-01",
@@ -98,7 +178,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-02",
@@ -110,7 +200,17 @@
     "minutes": null,
     "distance": null,
     "incline": null,
-    "notes": "Regular workout (not a 5K)"
+    "notes": "Regular workout (not a 5K)",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-02",
@@ -122,7 +222,17 @@
     "minutes": null,
     "distance": null,
     "incline": null,
-    "notes": "Not a 5K"
+    "notes": "Not a 5K",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-02",
@@ -134,7 +244,17 @@
     "minutes": 42.5,
     "distance": 6,
     "incline": null,
-    "notes": "6 km run; pace 7:05/km; new tracked benchmark"
+    "notes": "6 km run; pace 7:05/km; new tracked benchmark",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-04",
@@ -145,7 +265,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-04",
@@ -157,7 +287,17 @@
     "minutes": 20,
     "distance": null,
     "incline": null,
-    "notes": "20 min incline walking + biceps; soreness scale: higher value = worse"
+    "notes": "20 min incline walking + biceps; soreness scale: higher value = worse",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-03",
@@ -169,7 +309,17 @@
     "minutes": null,
     "distance": null,
     "incline": null,
-    "notes": "A shraadh broke his sleep"
+    "notes": "A shraadh broke his sleep",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-05",
@@ -180,7 +330,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-05",
@@ -192,7 +352,17 @@
     "minutes": 20,
     "distance": null,
     "incline": null,
-    "notes": "13 min intense intervals (4 + 4 + 5); user-reported new endurance record (no prior baseline verified)"
+    "notes": "13 min intense intervals (4 + 4 + 5); user-reported new endurance record (no prior baseline verified)",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-06",
@@ -204,7 +374,17 @@
     "minutes": null,
     "distance": null,
     "incline": null,
-    "notes": "Excited in the morning"
+    "notes": "Excited in the morning",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-07",
@@ -215,7 +395,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-08",
@@ -226,7 +416,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-08",
@@ -238,7 +438,17 @@
     "minutes": null,
     "distance": null,
     "incline": null,
-    "notes": "Triceps exercise; details not specified"
+    "notes": "Triceps exercise; details not specified",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": "weights_other"
   },
   {
     "date": "2026-10-08",
@@ -250,7 +460,17 @@
     "minutes": 40,
     "distance": 6,
     "incline": null,
-    "notes": "6 km run; pace 6:40/km (interpreting message as per-km pace)"
+    "notes": "6 km run; pace 6:40/km (interpreting message as per-km pace)",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-09",
@@ -261,7 +481,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-10",
@@ -272,7 +502,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-10",
@@ -284,7 +524,17 @@
     "minutes": 15,
     "distance": null,
     "incline": null,
-    "notes": "Easy run; distance and pace not specified"
+    "notes": "Easy run; distance and pace not specified",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-11",
@@ -295,7 +545,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-11",
@@ -306,7 +566,17 @@
     "workout": "chest and triceps",
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": "weights_other"
   },
   {
     "date": "2026-10-12",
@@ -317,7 +587,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-13",
@@ -328,7 +608,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-13",
@@ -339,7 +629,17 @@
     "workout": "leg-day strength training",
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": "weights_legs"
   },
   {
     "date": "2026-10-14",
@@ -350,7 +650,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-15",
@@ -361,7 +671,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-16",
@@ -372,7 +692,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-17",
@@ -383,7 +713,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-18",
@@ -394,7 +734,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-18",
@@ -405,7 +755,17 @@
     "workout": "triceps training",
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": "weights_other"
   },
   {
     "date": "2026-10-18",
@@ -417,7 +777,17 @@
     "minutes": 15,
     "distance": null,
     "incline": null,
-    "notes": "Distance and pace not specified"
+    "notes": "Distance and pace not specified",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-16",
@@ -431,7 +801,17 @@
     "incline": null,
     "item": "pizza and two donuts",
     "level": null,
-    "day_level": 3
+    "day_level": 3,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-15",
@@ -445,7 +825,17 @@
     "incline": null,
     "item": null,
     "level": 1,
-    "day_level": null
+    "day_level": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-04",
@@ -459,7 +849,17 @@
     "incline": null,
     "item": null,
     "level": null,
-    "day_level": 3
+    "day_level": 3,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-01",
@@ -473,7 +873,17 @@
     "incline": null,
     "item": null,
     "level": null,
-    "day_level": 2
+    "day_level": 2,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-19",
@@ -484,7 +894,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-19",
@@ -498,7 +918,17 @@
     "incline": null,
     "item": null,
     "level": 2,
-    "day_level": null
+    "day_level": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-20",
@@ -509,7 +939,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-20",
@@ -521,7 +961,17 @@
     "minutes": null,
     "distance": null,
     "incline": null,
-    "notes": "Distance and duration not specified"
+    "notes": "Distance and duration not specified",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": "speed_run"
   },
   {
     "date": "2026-10-21",
@@ -532,7 +982,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-22",
@@ -543,7 +1003,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-23",
@@ -554,7 +1024,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-24",
@@ -565,7 +1045,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-23",
@@ -580,7 +1070,17 @@
     "item": null,
     "level": null,
     "day_level": 3,
-    "notes": "Ate out the whole day"
+    "notes": "Ate out the whole day",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-24",
@@ -595,7 +1095,17 @@
     "item": null,
     "level": null,
     "day_level": 3,
-    "notes": "User correction: make today a level 3 day"
+    "notes": "User correction: make today a level 3 day",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-25",
@@ -606,7 +1116,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-25",
@@ -618,7 +1138,17 @@
     "minutes": 60,
     "distance": null,
     "incline": null,
-    "notes": "Workout detail from follow-up phonemsg-01M5S58534VQKCRBFF2QF91AJV"
+    "notes": "Workout detail from follow-up phonemsg-01M5S58534VQKCRBFF2QF91AJV",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": "weights_legs"
   },
   {
     "date": "2026-10-25",
@@ -633,7 +1163,17 @@
     "item": null,
     "level": null,
     "day_level": 2,
-    "notes": "User reported Level 2 food day"
+    "notes": "User reported Level 2 food day",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-26",
@@ -644,7 +1184,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-27",
@@ -655,7 +1205,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-28",
@@ -666,7 +1226,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-29",
@@ -677,7 +1247,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-30",
@@ -688,7 +1268,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-30",
@@ -700,7 +1290,17 @@
     "minutes": 30,
     "distance": null,
     "incline": null,
-    "notes": "Biceps"
+    "notes": "Biceps",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": "speed_run"
   },
   {
     "date": "2026-10-30",
@@ -715,7 +1315,17 @@
     "item": null,
     "level": null,
     "day_level": 2,
-    "notes": "User reported Level 2 food day"
+    "notes": "User reported Level 2 food day",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-31",
@@ -730,7 +1340,17 @@
     "item": null,
     "level": null,
     "day_level": 3,
-    "notes": "User reported Level 3 food day"
+    "notes": "User reported Level 3 food day",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-31",
@@ -741,7 +1361,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-10-31",
@@ -753,7 +1383,17 @@
     "minutes": null,
     "distance": null,
     "incline": null,
-    "notes": "Distance and duration not specified"
+    "notes": "Distance and duration not specified",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": "recovery_run"
   },
   {
     "date": "2026-11-01",
@@ -768,7 +1408,17 @@
     "item": null,
     "level": null,
     "day_level": 2,
-    "notes": "User reported eating out, Level 2"
+    "notes": "User reported eating out, Level 2",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-01",
@@ -779,7 +1429,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-02",
@@ -790,7 +1450,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-02",
@@ -802,7 +1472,17 @@
     "minutes": null,
     "distance": 2.5,
     "incline": null,
-    "notes": "Running app: 'Gurgaon - Benchmark Run', 2.5 km, start time 4:53 PM. Earlier ledger report labels the same date's workout 'recovery run + triceps'; retained that label and added app distance without treating it as a second workout."
+    "notes": "Running app: 'Gurgaon - Benchmark Run', 2.5 km, start time 4:53 PM. Earlier ledger report labels the same date's workout 'recovery run + triceps'; retained that label and added app distance without treating it as a second workout.",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-03",
@@ -813,7 +1493,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-03",
@@ -825,7 +1515,17 @@
     "minutes": null,
     "distance": 3,
     "incline": null,
-    "notes": "Running app: 'Gurgaon Running', 3 km, start time 8:39 AM; duration not shown."
+    "notes": "Running app: 'Gurgaon Running', 3 km, start time 8:39 AM; duration not shown.",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-02",
@@ -840,7 +1540,17 @@
     "item": null,
     "level": null,
     "day_level": 1,
-    "notes": "User reported Level 1 food day"
+    "notes": "User reported Level 1 food day",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-04",
@@ -851,7 +1561,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-05",
@@ -862,7 +1582,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-05",
@@ -874,7 +1604,17 @@
     "minutes": 41,
     "distance": 6,
     "incline": null,
-    "notes": "Running app: 'Treadmill Running', 6 km, start time 7:23 AM. Duration 41 min retained from user's earlier report; app screenshot shows no duration."
+    "notes": "Running app: 'Treadmill Running', 6 km, start time 7:23 AM. Duration 41 min retained from user's earlier report; app screenshot shows no duration.",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-06",
@@ -885,7 +1625,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-06",
@@ -897,7 +1647,17 @@
     "minutes": null,
     "distance": 2.2,
     "incline": null,
-    "notes": "Running app: 'Treadmill Running', 2.2 km, start time 4:58 PM; duration not shown. Original report's duration wording was ambiguous and remains unresolved. App label differs from the earlier 'recovery run' label, which is retained."
+    "notes": "Running app: 'Treadmill Running', 2.2 km, start time 4:58 PM; duration not shown. Original report's duration wording was ambiguous and remains unresolved. App label differs from the earlier 'recovery run' label, which is retained.",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": "recovery_run"
   },
   {
     "date": "2026-11-06",
@@ -912,7 +1672,17 @@
     "item": null,
     "level": null,
     "day_level": 2,
-    "notes": "User reported Level 2 food day"
+    "notes": "User reported Level 2 food day",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-07",
@@ -923,7 +1693,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-07",
@@ -935,7 +1715,17 @@
     "minutes": 30.0,
     "distance": 3.7,
     "incline": null,
-    "notes": "Running app: 'Treadmill Running', 3.7 km, start time 5:07 PM. Duration 30 min retained from user report; app screenshot shows no duration. Earlier label 'run' retained."
+    "notes": "Running app: 'Treadmill Running', 3.7 km, start time 5:07 PM. Duration 30 min retained from user report; app screenshot shows no duration. Earlier label 'run' retained.",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-07",
@@ -950,7 +1740,17 @@
     "item": null,
     "level": null,
     "day_level": 3,
-    "notes": "User corrected food day to Level 3"
+    "notes": "User corrected food day to Level 3",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-08",
@@ -961,7 +1761,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-10",
@@ -972,7 +1782,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-11",
@@ -983,7 +1803,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-11",
@@ -998,7 +1828,17 @@
     "item": null,
     "level": null,
     "day_level": 2,
-    "notes": "User reported Level 2 food day"
+    "notes": "User reported Level 2 food day",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-12",
@@ -1009,7 +1849,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-13",
@@ -1021,7 +1871,17 @@
     "minutes": null,
     "distance": 2.6,
     "incline": null,
-    "notes": "Running app: 'Recovery Run', 2.6 km, start time 5:22 PM; duration not shown. Earlier report also mentioned triceps; app entry is run only."
+    "notes": "Running app: 'Recovery Run', 2.6 km, start time 5:22 PM; duration not shown. Earlier report also mentioned triceps; app entry is run only.",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-14",
@@ -1036,7 +1896,17 @@
     "item": null,
     "level": null,
     "day_level": 2,
-    "notes": "User reported Level 2 food day"
+    "notes": "User reported Level 2 food day",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-14",
@@ -1048,7 +1918,17 @@
     "minutes": 54,
     "distance": 8,
     "incline": null,
-    "notes": "Running app: '8K long run (12 weeks to go)', 8 km, start time 4:24 PM. Duration 54 min retained from user's report; app screenshot shows no duration."
+    "notes": "Running app: '8K long run (12 weeks to go)', 8 km, start time 4:24 PM. Duration 54 min retained from user's report; app screenshot shows no duration.",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": "long_run"
   },
   {
     "date": "2026-11-15",
@@ -1059,7 +1939,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-15",
@@ -1074,7 +1964,17 @@
     "item": null,
     "level": null,
     "day_level": 1,
-    "notes": "User reported Level 1 food day"
+    "notes": "User reported Level 1 food day",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-09",
@@ -1086,7 +1986,17 @@
     "minutes": null,
     "distance": 3.4,
     "incline": null,
-    "notes": "App activity start 7:24 AM; duration not shown in screenshot"
+    "notes": "App activity start 7:24 AM; duration not shown in screenshot",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-10",
@@ -1098,7 +2008,17 @@
     "minutes": null,
     "distance": 3.8,
     "incline": null,
-    "notes": "App activity start 3:46 PM; duration not shown in screenshot"
+    "notes": "App activity start 3:46 PM; duration not shown in screenshot",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": "speed_run"
   },
   {
     "date": "2026-11-16",
@@ -1109,7 +2029,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-17",
@@ -1120,7 +2050,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-18",
@@ -1131,7 +2071,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-18",
@@ -1142,7 +2092,17 @@
     "workout": "recovery run + leg day",
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-20",
@@ -1153,7 +2113,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-22",
@@ -1164,7 +2134,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-21",
@@ -1179,7 +2159,17 @@
     "item": null,
     "level": null,
     "day_level": 2,
-    "notes": "User reported Level 2 food day"
+    "notes": "User reported Level 2 food day",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-22",
@@ -1194,7 +2184,17 @@
     "item": null,
     "level": null,
     "day_level": 2,
-    "notes": "User reported Level 2 food day"
+    "notes": "User reported Level 2 food day",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-22",
@@ -1205,7 +2205,17 @@
     "workout": "recovery run + triceps",
     "minutes": 30,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-23",
@@ -1216,7 +2226,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-23",
@@ -1227,7 +2247,17 @@
     "workout": "biceps + speedrun",
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-24",
@@ -1238,7 +2268,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-24",
@@ -1249,7 +2289,17 @@
     "workout": "recovery run",
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": "recovery_run"
   },
   {
     "date": "2026-11-25",
@@ -1260,7 +2310,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-24",
@@ -1275,7 +2335,17 @@
     "item": null,
     "level": null,
     "day_level": 3,
-    "notes": "User reported Level 3 food day"
+    "notes": "User reported Level 3 food day",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-27",
@@ -1286,7 +2356,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-29",
@@ -1297,7 +2377,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-28",
@@ -1312,7 +2402,17 @@
     "item": null,
     "level": null,
     "day_level": 2,
-    "notes": "User reported Level 2 food day"
+    "notes": "User reported Level 2 food day",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-29",
@@ -1327,7 +2427,17 @@
     "item": null,
     "level": null,
     "day_level": 2,
-    "notes": "User reported Level 2 food day"
+    "notes": "User reported Level 2 food day",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-27",
@@ -1339,7 +2449,17 @@
     "minutes": null,
     "distance": 10.02,
     "incline": null,
-    "notes": "Garmin activity with PR medal shown"
+    "notes": "Garmin activity with PR medal shown",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-28",
@@ -1351,7 +2471,17 @@
     "minutes": 36.9,
     "distance": null,
     "incline": null,
-    "notes": "Garmin activity duration 36:54"
+    "notes": "Garmin activity duration 36:54",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": "weights_other"
   },
   {
     "date": "2026-11-28",
@@ -1363,7 +2493,17 @@
     "minutes": 15,
     "distance": 2.14,
     "incline": null,
-    "notes": "Garmin activity duration 15 min"
+    "notes": "Garmin activity duration 15 min",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": "recovery_run"
   },
   {
     "date": "2026-11-29",
@@ -1375,7 +2515,17 @@
     "minutes": 30,
     "distance": 3.44,
     "incline": null,
-    "notes": "Garmin activity duration 30 min"
+    "notes": "Garmin activity duration 30 min",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": "recovery_run"
   },
   {
     "date": "2026-11-30",
@@ -1386,7 +2536,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-12-04",
@@ -1397,7 +2557,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-12-05",
@@ -1408,7 +2578,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-12-02",
@@ -1423,7 +2603,17 @@
     "item": null,
     "level": null,
     "day_level": 3,
-    "notes": "User reported Level 3 food day (eating outside, since Dec 2)"
+    "notes": "User reported Level 3 food day (eating outside, since Dec 2)",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-12-03",
@@ -1438,7 +2628,17 @@
     "item": null,
     "level": null,
     "day_level": 3,
-    "notes": "User reported Level 3 food day (eating outside, since Dec 2)"
+    "notes": "User reported Level 3 food day (eating outside, since Dec 2)",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-12-04",
@@ -1453,7 +2653,17 @@
     "item": null,
     "level": null,
     "day_level": 3,
-    "notes": "User reported Level 3 food day (eating outside, since Dec 2)"
+    "notes": "User reported Level 3 food day (eating outside, since Dec 2)",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-12-05",
@@ -1468,7 +2678,17 @@
     "item": null,
     "level": null,
     "day_level": 3,
-    "notes": "User reported Level 3 food day (eating outside, since Dec 2); Dec 5 partial day so far"
+    "notes": "User reported Level 3 food day (eating outside, since Dec 2); Dec 5 partial day so far",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-11-30",
@@ -1479,7 +2699,17 @@
     "workout": "Gurgaon Running",
     "minutes": null,
     "distance": 4.13,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-12-02",
@@ -1491,7 +2721,17 @@
     "minutes": null,
     "distance": 4.91,
     "incline": null,
-    "notes": "Garmin activity with PR medal shown"
+    "notes": "Garmin activity with PR medal shown",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-12-02",
@@ -1502,7 +2742,17 @@
     "workout": "Treadmill Running",
     "minutes": null,
     "distance": 0.4,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-12-02",
@@ -1514,7 +2764,17 @@
     "minutes": 11.6,
     "distance": null,
     "incline": null,
-    "notes": "Garmin activity duration 11:36"
+    "notes": "Garmin activity duration 11:36",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": "weights_other"
   },
   {
     "date": "2026-12-07",
@@ -1526,7 +2786,17 @@
     "minutes": null,
     "distance": 5.02,
     "incline": null,
-    "notes": "Garmin activity with PR medal shown"
+    "notes": "Garmin activity with PR medal shown",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-12-07",
@@ -1538,7 +2808,17 @@
     "minutes": 24.08,
     "distance": null,
     "incline": null,
-    "notes": "Garmin activity duration 24:05"
+    "notes": "Garmin activity duration 24:05",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": "weights_other"
   },
   {
     "date": "2026-12-08",
@@ -1549,7 +2829,17 @@
     "workout": "Recovery run",
     "minutes": null,
     "distance": 4.09,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": "recovery_run"
   },
   {
     "date": "2026-12-08",
@@ -1561,7 +2851,17 @@
     "minutes": 13.03,
     "distance": null,
     "incline": null,
-    "notes": "Garmin activity duration 13:02"
+    "notes": "Garmin activity duration 13:02",
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": "weights_other"
   },
   {
     "date": "2026-12-08",
@@ -1572,7 +2872,17 @@
     "workout": null,
     "minutes": null,
     "distance": null,
-    "incline": null
+    "incline": null,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   },
   {
     "date": "2026-12-08",
@@ -1586,6 +2896,16 @@
     "incline": null,
     "item": null,
     "level": null,
-    "day_level": 2
+    "day_level": 2,
+    "protein_hit": null,
+    "fruits_count": null,
+    "greens_breakfast": null,
+    "greens_lunch": null,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   }
 ]
