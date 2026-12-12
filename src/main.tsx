@@ -4,10 +4,10 @@ import{BarChart,Bar,LineChart,Line,ComposedChart,XAxis,YAxis,CartesianGrid,Toolt
 import{Upload,Info,ChevronRight}from'lucide-react';
 import './style.css';
 
-type Entry={date:string;type:string;sleep:number|null;energy:number|null;soreness:number|null;workout:string;minutes:number|null;distance:number|null;incline:number|null;item?:string;level?:number|null;day_level?:number|null;notes?:string;protein_hit?:number|boolean|null;fruits_count?:number|boolean|null;greens_breakfast?:number|boolean|null;greens_lunch?:number|boolean|null;greens_dinner?:number|boolean|null;rice_lunch_g?:number|boolean|null;rice_dinner_g?:number|boolean|null;weight_kg?:number|null;green_day?:boolean|null;workout_type?:string|null;workout_type_normalized?:string|null};
+type Entry={date:string;type:string;sleep:number|null;energy:number|null;soreness:number|null;workout:string;minutes:number|null;distance:number|null;incline:number|null;item?:string;level?:number|null;day_level?:number|null;notes?:string;protein_hit?:number|boolean|null;fruits_count?:number|boolean|null;greens_breakfast?:number|boolean|null;greens_lunch?:number|boolean|null;greens_dinner?:number|boolean|null;rice_lunch_g?:number|boolean|null;rice_dinner_g?:number|boolean|null;rice_lunch_met?:number|boolean|null;rice_dinner_met?:number|boolean|null;weight_kg?:number|null;green_day?:boolean|null;workout_type?:string|null;workout_type_normalized?:string|null};
 type Goal={weight_start_kg?:number|null;weight_goal_kg?:number|null;deadline?:string|null;days_left?:number|null;workout_targets?:Record<string,number>|null};
 type Tone='green'|'orange'|'red'|'none';
-type Nut={protein:number|null;fruits:number|null;gb:number|null;gl:number|null;gd:number|null;rl:number|null;rd:number|null;greenDay:boolean|null};
+type Nut={protein:number|null;fruits:number|null;gb:number|null;gl:number|null;gd:number|null;rl:number|null;rd:number|null;rlm:number|null;rdm:number|null;greenDay:boolean|null};
 
 const TONE_COLOR:{[k in Tone]:string}={green:'#4f9e78',orange:'#e39a3c',red:'#d4564c',none:'#dde5de'};
 const TREND='#a7c2b1';
@@ -126,9 +126,9 @@ function App(){
   const nutByDate=useMemo(()=>{
     const m=new Map<string,Nut>();
     rows.forEach(r=>{
-      const has=r.protein_hit!=null||r.fruits_count!=null||r.greens_breakfast!=null||r.greens_lunch!=null||r.greens_dinner!=null||r.rice_lunch_g!=null||r.rice_dinner_g!=null||r.green_day!=null;
+      const has=r.protein_hit!=null||r.fruits_count!=null||r.greens_breakfast!=null||r.greens_lunch!=null||r.greens_dinner!=null||r.rice_lunch_g!=null||r.rice_dinner_g!=null||r.rice_lunch_met!=null||r.rice_dinner_met!=null||r.green_day!=null;
       if(!has)return;
-      const cur=m.get(r.date)??{protein:null,fruits:null,gb:null,gl:null,gd:null,rl:null,rd:null,greenDay:null};
+      const cur=m.get(r.date)??{protein:null,fruits:null,gb:null,gl:null,gd:null,rl:null,rd:null,rlm:null,rdm:null,greenDay:null};
       if(r.protein_hit!=null)cur.protein=bitOf(r.protein_hit);
       if(r.fruits_count!=null)cur.fruits=numOf(r.fruits_count);
       if(r.greens_breakfast!=null)cur.gb=bitOf(r.greens_breakfast);
@@ -136,6 +136,8 @@ function App(){
       if(r.greens_dinner!=null)cur.gd=bitOf(r.greens_dinner);
       if(r.rice_lunch_g!=null)cur.rl=numOf(r.rice_lunch_g);
       if(r.rice_dinner_g!=null)cur.rd=numOf(r.rice_dinner_g);
+      if(r.rice_lunch_met!=null)cur.rlm=bitOf(r.rice_lunch_met);
+      if(r.rice_dinner_met!=null)cur.rdm=bitOf(r.rice_dinner_met);
       if(r.green_day!=null)cur.greenDay=!!r.green_day;
       m.set(r.date,cur);
     });
@@ -176,16 +178,27 @@ function App(){
   },[weightPoints,g.target]);
 
   // ---------- nutrition ----------
+  // A rice meal can arrive as a gram figure or as a yes/no on the cap. Both answer the same question.
+  const riceMeal=(g:number|null,met:number|null):'met'|'over'|null=>g!=null?(g<=120?'met':'over'):(met!=null?(met===1?'met':'over'):null);
+  const riceState=(n:Nut)=>({lunch:riceMeal(n.rl,n.rlm),dinner:riceMeal(n.rd,n.rdm)});
+  const riceLabel=(n:Nut|null):string=>{
+    if(!n)return'not logged yet';
+    const s=riceState(n);
+    if(!s.lunch&&!s.dinner)return'not logged yet';
+    if(s.lunch==='over'||s.dinner==='over')return'Over 120 g';
+    if(s.lunch==='met'&&s.dinner==='met')return'Under 120 g';
+    return s.dinner==='met'?'Cap met at dinner':'Cap met at lunch';
+  };
   const nutPoints=(n:Nut)=>{
     let p=0;
     if(n.protein===1)p++;
     if(n.fruits!=null&&n.fruits>=2)p++;
     if(n.gl===1&&n.gd===1)p++;
-    if(n.rl!=null&&n.rd!=null&&n.rl<=120&&n.rd<=120)p++;
+    const rs=riceState(n);if(rs.lunch==='met'&&rs.dinner==='met')p++;
     return p;
   };
   // A day counts toward the percentage only once it is finished: all four checks answered, or the date has moved on.
-  const nutDone=(n:Nut)=>n.protein!=null&&n.fruits!=null&&n.gl!=null&&n.gd!=null&&n.rl!=null&&n.rd!=null;
+  const nutDone=(n:Nut)=>{const rs=riceState(n);return n.protein!=null&&n.fruits!=null&&n.gl!=null&&n.gd!=null&&rs.lunch!=null&&rs.dinner!=null};
   const nutDays=useMemo(()=>win.map(d=>{const n=nutByDate.get(d);const done=!!n&&nutDone(n);return{date:d,label:fmtDate(d),answered:!!n,done,scored:!!n&&(d!==today||done),points:n?nutPoints(n):null}}),[win,nutByDate,today]);
   const nutLogged=nutDays.filter(d=>d.scored).length;
   const nutEarned=nutDays.reduce((s,d)=>s+(d.scored?(d.points??0):0),0);
@@ -196,14 +209,14 @@ function App(){
   const nutChart=useMemo(()=>nutDays.map((d,i)=>({...d,pct:d.scored?(d.points??0)/4*100:null,trend:nutTrend[i]})),[nutDays,nutTrend]);
   const nutToday=nutByDate.get(today)??null;
   const greensToneOf=(n:Nut):Tone=>{const v=[n.gl,n.gd].filter((x):x is number=>x!=null);if(!v.length)return'none';return v.every(x=>x===1)?'green':v.some(x=>x===1)?'orange':'red'};
-  const riceToneOf=(n:Nut):Tone=>{const v=[n.rl,n.rd].filter((x):x is number=>x!=null);if(!v.length)return'none';return v.every(x=>x<=120)?'green':'red'};
+  const riceToneOf=(n:Nut):Tone=>{const s=riceState(n);const v=[s.lunch,s.dinner].filter(x=>x!=null);if(!v.length)return'none';if(v.some(x=>x==='over'))return'red';return v.length===2?'green':'orange'};
   const nutTiles=useMemo(()=>{
     const per=(f:(n:Nut)=>Tone)=>({today:(nutToday?f(nutToday):'none') as Tone,week:win.map(d=>{const n=nutByDate.get(d);return{date:d,tone:(n?f(n):'none') as Tone}})});
     return[
       {key:'protein',name:'Protein hit',value:nutToday?.protein==null?'not logged yet':nutToday.protein===1?'Yes':'No',sub:'self reported',...per(n=>n.protein==null?'none':n.protein===1?'green':'red')},
       {key:'fruits',name:'Fruits, 2 or more',value:nutToday?.fruits==null?'not logged yet':`${nutToday.fruits}`,sub:'count for today',...per(n=>n.fruits==null?'none':n.fruits>=2?'green':n.fruits===1?'orange':'red')},
       {key:'greens',name:'Greens at lunch and dinner',value:!nutToday||(nutToday.gl==null&&nutToday.gd==null)?'not logged yet':greensToneOf(nutToday)==='green'?'Both meals':greensToneOf(nutToday)==='orange'?'One meal':'Neither meal',sub:'half the plate',...per(greensToneOf)},
-      {key:'rice',name:'Rice at or under 120 g',value:!nutToday||(nutToday.rl==null&&nutToday.rd==null)?'not logged yet':riceToneOf(nutToday)==='green'?'Under 120 g':'Over 120 g',sub:'lunch and dinner',...per(riceToneOf)},
+      {key:'rice',name:'Rice at or under 120 g',value:riceLabel(nutToday),sub:'lunch and dinner',...per(riceToneOf)},
     ];
   },[nutToday,win,nutByDate]);
 
@@ -319,7 +332,7 @@ function App(){
           </div>
         ))}
       </div>
-      <p className="wdg-foot">Four points a day: protein hit, two or more fruits, greens at both lunch and dinner, rice at or under 120 g at both meals. Days with no nutrition answer are left out of both sides of the percentage.</p>
+      <p className="wdg-foot">Four points a day: protein hit, two or more fruits, greens at both lunch and dinner, rice at or under 120 g at both meals. A yes/no on the rice cap counts the same as a gram figure. Days with no nutrition answer are left out of both sides of the percentage.</p>
     </article>
 
     {/* 3. CHEAT DAYS */}
