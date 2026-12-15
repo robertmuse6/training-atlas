@@ -3497,5 +3497,39 @@
     "weight_kg": null,
     "green_day": null,
     "workout_type_normalized": null
+  },
+  {
+    "date": "2026-12-15",
+    "type": "sleep",
+    "sleep": 7,
+    "energy": null,
+    "soreness": null,
+    "workout": null,
+    "minutes": null,
+    "distance": null,
+    "incline": null
+  },
+  {
+    "date": "2026-12-15",
+    "type": "nutrition",
+    "sleep": null,
+    "energy": null,
+    "soreness": null,
+    "workout": null,
+    "minutes": null,
+    "distance": null,
+    "incline": null,
+    "protein_hit": true,
+    "fruits_count": 0,
+    "greens_breakfast": true,
+    "greens_lunch": true,
+    "greens_dinner": null,
+    "rice_lunch_g": null,
+    "rice_dinner_g": null,
+    "rice_lunch_met": true,
+    "rice_dinner_met": null,
+    "weight_kg": null,
+    "green_day": null,
+    "workout_type_normalized": null
   }
 ]
