@@ -3523,11 +3523,11 @@
     "fruits_count": 0,
     "greens_breakfast": true,
     "greens_lunch": true,
-    "greens_dinner": null,
+    "greens_dinner": true,
     "rice_lunch_g": null,
     "rice_dinner_g": null,
     "rice_lunch_met": true,
-    "rice_dinner_met": null,
+    "rice_dinner_met": true,
     "weight_kg": null,
     "green_day": null,
     "workout_type_normalized": null
