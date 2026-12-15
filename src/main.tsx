@@ -208,7 +208,7 @@ function App(){
   const nutTrend=useMemo(()=>linFit(nutDays.map(d=>d.scored?((d.points??0)/4*100):null)),[nutDays]);
   const nutChart=useMemo(()=>nutDays.map((d,i)=>({...d,pct:d.scored?(d.points??0)/4*100:null,trend:nutTrend[i]})),[nutDays,nutTrend]);
   const nutToday=nutByDate.get(today)??null;
-  const greensToneOf=(n:Nut):Tone=>{const v=[n.gl,n.gd].filter((x):x is number=>x!=null);if(!v.length)return'none';return v.every(x=>x===1)?'green':v.some(x=>x===1)?'orange':'red'};
+  const greensToneOf=(n:Nut):Tone=>{const v=[n.gl,n.gd].filter((x):x is number=>x!=null);if(!v.length)return'none';if(v.length<2)return v.every(x=>x===1)?'orange':'red';return v.every(x=>x===1)?'green':v.some(x=>x===1)?'orange':'red'};
   const riceToneOf=(n:Nut):Tone=>{const s=riceState(n);const v=[s.lunch,s.dinner].filter(x=>x!=null);if(!v.length)return'none';if(v.some(x=>x==='over'))return'red';return v.length===2?'green':'orange'};
   const nutTiles=useMemo(()=>{
     const per=(f:(n:Nut)=>Tone)=>({today:(nutToday?f(nutToday):'none') as Tone,week:win.map(d=>{const n=nutByDate.get(d);return{date:d,tone:(n?f(n):'none') as Tone}})});
